@@ -1,0 +1,63 @@
+
+import java.util.Scanner;
+
+class ArrayStatistics {
+
+
+    private float maxValue;
+    private float minValue;
+
+  
+    public float getMaxValue() {
+        return maxValue;
+    }
+
+    public float getMinValue() {
+        return minValue;
+    }
+
+    public void findMaxMin(float[] values) {
+
+        maxValue = values[0];
+        minValue = values[0];
+
+        for (int i = 1; i < values.length; i++) {
+
+            if (values[i] > maxValue) {
+                maxValue = values[i];
+            }
+
+            if (values[i] < minValue) {
+                minValue = values[i];
+            }
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (Scanner input = new Scanner(System.in)) {
+            System.out.print("Enter the number of elements: ");
+            int n = input.nextInt();
+            
+            float[] numbers = new float[n];
+            
+            System.out.println("Enter the array elements:");
+            
+            for (int i = 0; i < n; i++) {
+                numbers[i] = input.nextFloat();
+            }
+            
+            ArrayStatistics obj = new ArrayStatistics();
+            
+            obj.findMaxMin(numbers);
+            
+            System.out.println("Maximum value: "
+                    + obj.getMaxValue());
+            
+            System.out.println("Minimum value: "
+                    + obj.getMinValue());
+        }
+    }
+}
