@@ -1,0 +1,74 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package javaapplication86;
+
+/**
+ *
+ * @author STUDENT
+ */
+public class Student {
+    private int studentid;
+    private String studentname;
+    private static int studentcount=0;
+
+    public Student(int studentid, String studentname) {
+        this.studentid = studentid;
+        this.studentname = studentname;
+        studentcount++;
+    } 
+
+    public int getStudentid() {
+        return studentid;
+    }
+
+    public String getStudentname() {
+        return studentname;
+    }
+
+    public static int getStudentcount() {
+        return studentcount;
+    }
+
+    public void setStudentid(int studentid) {
+        this.studentid = studentid;
+    }
+
+    public void setStudentname(String studentname) {
+        this.studentname = studentname;
+    }
+
+    public void displayinfo() {
+        System.out.println("the student id is"+studentid+"student name is"+studentname);
+    }
+}
+
+
+
+/**
+ *
+ * @author STUDENT
+ */
+public class JavaApplication86 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        Student s1 = new Student(1, "abdelrhmn emad");
+        Student s2 = new Student(2, "abdo el gentl");
+        Student s3 = new Student(3, "abdo el dengwan");
+        Student s4 = new Student(4, "kofta");
+
+        s1.displayinfo();
+        s2.displayinfo();
+        s3.displayinfo();
+        s4.displayinfo();
+
+        System.out.println("Total Students: " + Student.getStudentcount());
+    }
+    
+}
